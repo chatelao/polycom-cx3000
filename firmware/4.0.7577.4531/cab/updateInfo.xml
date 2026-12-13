@@ -1,0 +1,122 @@
+<?xml version="1.0" standalone="yes"?>
+<Updates>
+  <Updates r2-version="40758153.1">
+    <Update value="CPE" version="4.0.7577.4531">
+      <Modules>
+        <CurrentModule FileName="CPE.nbt" Location="CPE" />
+        <CurrentModule FileName="CPE.cat" Location="CPE" />
+        <CurrentModule FileName="CPE_desc.xml" Location="CPE" />
+      </Modules>
+      <Devices>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX600">
+              <Revision value="Rev-3">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX600">
+              <Revision value="Rev-4">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX600">
+              <Revision value="Rev-5">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX600">
+              <Revision value="Rev-6">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX500">
+              <Revision value="Rev-3">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX500">
+              <Revision value="Rev-4">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX500">
+              <Revision value="Rev-5">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX500">
+              <Revision value="Rev-6">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX3000">
+              <Revision value="Rev-3">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX3000">
+              <Revision value="Rev-4">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX3000">
+              <Revision value="Rev-5">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="POLYCOM">
+            <Model value="CX3000">
+              <Revision value="Rev-6">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+      </Devices>
+    </Update>
+  </Updates>
+</Updates>
