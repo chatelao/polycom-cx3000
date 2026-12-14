@@ -1,6 +1,6 @@
 # Polycom CX3000 Hardware & Component Analysis
 
-This document summarizes the hardware components, firmware architecture, and alternative OS porting options for the **Polycom CX3000** (platform codename **Aries**, TI BSP codename **LEO**), derived from static analysis of the Windows Embedded CE 6.0 firmware image ([cpe.nbt](file:///home/antigravity/chatelao/polycom-cx3000/firmware/4.0.7577.4531/cab/CPE/cpe.nbt), version `4.0.7577.4531`) and cross-referenced with upstream Linux/U-Boot `tnetv107x` support.
+This document summarizes the hardware components, firmware architecture, and alternative OS porting options for the **Polycom CX3000** (platform codename **Aries**, TI BSP codename **LEO**), derived from static analysis of the Windows Embedded CE 6.0 firmware image ([cpe.nbt](firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt), version `4.0.7577.4531`) and cross-referenced with upstream Linux/U-Boot `tnetv107x` support.
 
 ---
 
@@ -10,7 +10,7 @@ This document summarizes the hardware components, firmware architecture, and alt
 | :--- | :--- | :--- |
 | **SoC** | **Texas Instruments TNETV107X** (DaVinci VoIP family, BSP `LEO`) | `nk.exe` (`TNETV107x`), `DspInterfaceMonitor.exe` (`evmTNETV107X`) |
 | **Application CPU** | **ARM1176JZF-S** (ARMv6, little-endian) | `nk.exe` (`ARM1176`, ICache/DCache) |
-| **DSP Core** | **TI TMS320C64x+** (`ti.catalog.c6000`) | [devnodeServer.x64P](file:///home/antigravity/chatelao/polycom-cx3000/firmware/4.0.7577.4531/ti_mcu/devnodeServer.x64P) |
+| **DSP Core** | **TI TMS320C64x+** (`ti.catalog.c6000`) | [devnodeServer.x64P](firmware/stock/4.0.7577.4531/ti_mcu/devnodeServer.x64P) |
 | **DMA Controller** | TI **EDMA3** | `edma_tnetv107x.dll` (`PAL_sysEdma3*`) |
 | **Watchdog** | TI TNETV107X DSP Watchdog | `dspwdt_tnetv107x.dll` |
 | **Operating System (Stock)** | Windows Embedded CE 6.0 (`WINCE600`), shared image for CX500 / CX600 / CX3000 | `updateInfo.xml`, `tnetv107x_keypad_PLCM.dll` (`C:\WINCE600\PLATFORM\LEO\...`) |

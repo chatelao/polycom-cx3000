@@ -67,12 +67,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--input",
-        default="firmware/4.0.7577.4531/cab/CPE/cpe.nbt",
+        default="firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt",
         help="Input stock cpe.nbt",
     )
     parser.add_argument(
         "--outdir",
-        default="build",
+        default="firmware/patched/usb-always-on-4.0.7577.4531",
         help="Output directory for patched images",
     )
     args = parser.parse_args()

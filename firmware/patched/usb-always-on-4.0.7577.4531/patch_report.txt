@@ -1,0 +1,13 @@
+Polycom CX3000 USB-Always-On Patch Report
+Input: firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt (SHA-256: 0d0853633ab6f038ff18847e5e0be9b543030c023070884a1be733fcea2303a1)
+
+Applied Patches:
+  - usbAudiofndrv.dll!UAC_IOControl_IOCTL2_AllowAudioAccess: VA=0xc087430c file_off=0x02499296 0xe1a04001 -> 0xe3a04001 (Force bAllow=1 in UAC_IOControl IOCTL 2 handler)
+  - usbAudiofndrv.dll!CUACAudioStreamEngine::AllowAudioAccess: VA=0xc0873dac file_off=0x02498d36 0xe1a05001 -> 0xe3a05001 (Force bAllow=1 in CUACAudioStreamEngine::AllowAudioAccess)
+
+Updated B000FF Record Checksums:
+  - record[133]: 0x015b1d51 -> 0x015b1d55
+
+Outputs:
+  - firmware/patched/usb-always-on-4.0.7577.4531/cpe_usb_always_on.nbt (60565206 bytes, SHA-256: 1386f3908ec41d0c097f38d1165760ffc6bd81224e6b7c7433a1d5d9b1876437)
+  - firmware/patched/usb-always-on-4.0.7577.4531/nk_usb_always_on.bin (60387555 bytes, SHA-256: 57d143dfde02e35285621a982a9ce6d55dbc558306ac83b25daaaa63ac216632)

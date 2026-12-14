@@ -1,14 +1,14 @@
 # Detailed Execution Plan: Polycom CX3000 "USB Always-On" Firmware Patch
 
 **Target Model:** Polycom CX3000 (Platform `Aries`, TI TNETV107X BSP `LEO`)  
-**Base Firmware:** Microsoft Lync Phone Edition `4.0.7577.4531` ([cpe.nbt](firmware/4.0.7577.4531/cab/CPE/cpe.nbt))  
+**Base Firmware:** Microsoft Lync Phone Edition `4.0.7577.4531` ([cpe.nbt](firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt))  
 **Goal:** Patch the stock Windows Embedded CE 6.0 firmware so the CX3000 operates immediately as a plug-and-play **USB Audio Class (speaker + 3-mic array) + HID (mute/volume)** speakerphone for **Microsoft Teams** (and any OS audio app) over USB—**without** requiring a Lync/Skype for Business server sign-in, while preserving the proprietary TI C64x+ DSP Acoustic Echo Cancellation (`devnodeServer.x64P` / `ti.mas.aer`).
 
 ---
 
 ## 1. Confirmed Firmware Structure & Key Facts
 
-Static analysis of [cpe.nbt](firmware/4.0.7577.4531/cab/CPE/cpe.nbt) (`60,565,206` bytes = `0x39c26d6`) established the following:
+Static analysis of [cpe.nbt](firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt) (`60,565,206` bytes = `0x39c26d6`) established the following:
 
 1. **No Signature Enforcement in `EBOOT`:**
    - `cpe.nbt` consists of **two concatenated unsigned `B000FF` images** with **zero trailing signature**:
@@ -120,7 +120,7 @@ Keep all patches **in-place** inside uncompressed `RAW` sections so `ROMHDR`, `T
 Create `scripts/patch_usb_always_on.py` with the following guarantees:
 
 1. **Inputs:**
-   - Reads `firmware/4.0.7577.4531/cab/CPE/cpe.nbt` (never mutates the original file).
+   - Reads `firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt` (never mutates the original file).
 2. **Fail-Closed Verification:**
    - Before applying each patch, asserts the exact expected original bytes at each file offset.
    - Logs each patch's module name, VA, file offset, original ARM instruction(s), and patched ARM instruction(s).
@@ -160,7 +160,7 @@ Create `scripts/patch_usb_always_on.py` with the following guarantees:
    - Physical Mute / Volume +/- buttons work (or note any follow-up HID patch needed).
 
 #### C. Permanent Flash (Only After RAM Boot Is Verified)
-- Once RAM boot passes all Teams audio tests, flash `build/nk_usb_always_on.bin` to NAND via `EBOOT` (`FLASHIMAGE` / `WRITE`), or keep `EBOOT` intact so NAND can always be restored to stock [cpe.nbt](firmware/4.0.7577.4531/cab/CPE/cpe.nbt).
+- Once RAM boot passes all Teams audio tests, flash `build/nk_usb_always_on.bin` to NAND via `EBOOT` (`FLASHIMAGE` / `WRITE`), or keep `EBOOT` intact so NAND can always be restored to stock [cpe.nbt](firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt).
 
 ---
 

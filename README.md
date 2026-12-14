@@ -6,19 +6,40 @@ Repurpose the end-of-life **Polycom CX3000** (Microsoft Lync Phone Edition `4.0.
 
 ---
 
+## Repository Structure
+
+```text
+firmware/
+├── stock/
+│   └── 4.0.7577.4531/                 # Unpatched Microsoft Lync Phone Edition 4.0.7577.4531
+│       ├── ucupdates.exe              # Original Microsoft self-extracting package
+│       ├── extracted/                 # Extracted installer + UCUpdates.cab
+│       ├── cab/                       # Unpacked CAB (CPE/cpe.nbt, cpe.cat, cpe_desc.xml)
+│       └── ti_mcu/devnodeServer.x64P  # Extracted TI TNETV107X C64x+ DSP firmware
+└── patched/
+    └── usb-always-on-4.0.7577.4531/   # Patched USB-always-on firmware
+        ├── cpe_usb_always_on.nbt      # Full EBOOT + patched NK.bin image
+        ├── nk_usb_always_on.bin       # Standalone patched NK.bin (TFTP boot.bin)
+        ├── patch_report.txt           # Exact patched VAs, file offsets, and checksums
+        └── SHA256SUMS.txt             # SHA-256 checksums for all patched outputs
+```
+
+---
+
 ## 1. Download the Patched Firmware
 
-Download the latest release assets from the [GitHub Releases](https://github.com/chatelao/polycom-cx3000/releases) page:
+The patched binaries are available directly in [`firmware/patched/usb-always-on-4.0.7577.4531/`](firmware/patched/usb-always-on-4.0.7577.4531/) and on the [GitHub Releases](https://github.com/chatelao/polycom-cx3000/releases) page:
 
 - **`nk_usb_always_on.bin`** — Standalone patched Windows CE `NK.bin` (`B000FF` format) for **TFTP RAM booting** (`boot.bin`) or kernel flashing.
 - **`cpe_usb_always_on.nbt`** — Full `EBOOT + NK.bin` image.
 - **`SHA256SUMS.txt`** — Checksums to verify your download before booting/flashing.
 - **`patch_report.txt`** — Exact patched virtual addresses, file offsets, and checksums.
 
-Verify the download checksums locally before proceeding:
+Verify checksums locally before proceeding:
 
 ```bash
-sha256sum -c SHA256SUMS.txt --ignore-missing
+cd firmware/patched/usb-always-on-4.0.7577.4531
+sha256sum -c SHA256SUMS.txt
 ```
 
 ---
@@ -65,21 +86,19 @@ Once you have verified that RAM boot works on your unit:
 1. Enter the **`Aries>`** prompt in `EBOOT` over UART (`115200 8N1`).
 2. Ensure `nk_usb_always_on.bin` (or `cpe_usb_always_on.nbt`, depending on your `EBOOT` flash command) is served on your TFTP server.
 3. Use `EBOOT`'s `FLASHIMAGE` / `WRITE` command to download and write the patched image to NAND flash, then run `REBOOT`.
-4. **Recovery:** Keep a copy of the stock [cpe.nbt](firmware/4.0.7577.4531/cab/CPE/cpe.nbt) so you can always re-flash the factory firmware via `EBOOT`.
+4. **Recovery:** Keep a copy of the stock [cpe.nbt](firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt) so you can always re-flash the factory firmware via `EBOOT`.
 
 ---
 
 ## 3. Building & Verifying Locally
 
-To reproduce the exact patched binaries from the stock firmware in this repository:
+To regenerate and verify the patched binaries from the stock firmware:
 
 ```bash
 python3 scripts/patch_usb_always_on.py
-python3 scripts/verify_b000ff.py build/cpe_usb_always_on.nbt --mode nbt
-python3 scripts/verify_b000ff.py build/nk_usb_always_on.bin --mode nk
+python3 scripts/verify_b000ff.py firmware/patched/usb-always-on-4.0.7577.4531/cpe_usb_always_on.nbt --mode nbt
+python3 scripts/verify_b000ff.py firmware/patched/usb-always-on-4.0.7577.4531/nk_usb_always_on.bin --mode nk
 ```
-
-Outputs are written to `build/` (`cpe_usb_always_on.nbt`, `nk_usb_always_on.bin`, and `patch_report.txt`).
 
 ---
 

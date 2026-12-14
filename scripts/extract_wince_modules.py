@@ -44,7 +44,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--nbt",
-        default="firmware/4.0.7577.4531/cab/CPE/cpe.nbt",
+        default="firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt",
         help="Path to cpe.nbt",
     )
     parser.add_argument(
