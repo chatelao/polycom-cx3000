@@ -44,7 +44,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--nbt",
-        default="firmware/stock/4.0.7577.4531/cab/CPE/cpe.nbt",
+        default="firmware/polycom-cx3000/stock/4.0.7577.4531/cab/CPE/cpe.nbt",
         help="Path to cpe.nbt",
     )
     parser.add_argument(
@@ -70,13 +70,13 @@ def main():
         data = f.read()
 
     # Extract EBOOT
-    eboot_start, eboot_len, eboot_entry, eboot_mem, _, _ = load_b000ff(data, 0)
+    eboot_start, eboot_len, eboot_entry, eboot_mem, _, nk_off = load_b000ff(data, 0)
     with open(os.path.join(args.out, "eboot.bin"), "wb") as f:
         f.write(eboot_mem)
     print(f"EBOOT: start=0x{eboot_start:08x} len=0x{eboot_len:x} entry=0x{eboot_entry:08x}")
 
     # Extract NK
-    nk_start, nk_len, nk_entry, mem, records, _ = load_b000ff(data, 0x2B5F3)
+    nk_start, nk_len, nk_entry, mem, records, _ = load_b000ff(data, nk_off)
     ecec_off = mem.find(b"ECEC")
     romhdr_va = struct.unpack_from("<I", mem, ecec_off + 4)[0]
     romhdr_off = romhdr_va - nk_start

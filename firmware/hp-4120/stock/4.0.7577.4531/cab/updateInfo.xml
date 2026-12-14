@@ -1,0 +1,68 @@
+<?xml version="1.0" standalone="yes"?>
+<Updates>
+  <Updates r2-version="40758153.1">
+    <Update value="CPE" version="4.0.7577.4531">
+      <Modules>
+        <CurrentModule FileName="CPE.nbt" Location="CPE" />
+        <CurrentModule FileName="CPE.cat" Location="CPE" />
+        <CurrentModule FileName="CPE_desc.xml" Location="CPE" />
+      </Modules>
+      <Devices>
+        <DeviceType type="UCPhone">
+          <Vendor value="HP">
+            <Model value="4120">
+              <Revision value="A1">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="HP">
+            <Model value="4110">
+              <Revision value="A1">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="HP">
+            <Model value="4120">
+              <Revision value="B1">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="HP">
+            <Model value="4110">
+              <Revision value="B1">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="HP">
+            <Model value="4120">
+              <Revision value="C1">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+        <DeviceType type="UCPhone">
+          <Vendor value="HP">
+            <Model value="4110">
+              <Revision value="C1">
+                <LocaleID value="ENU" />
+              </Revision>
+            </Model>
+          </Vendor>
+        </DeviceType>
+      </Devices>
+    </Update>
+  </Updates>
+</Updates>

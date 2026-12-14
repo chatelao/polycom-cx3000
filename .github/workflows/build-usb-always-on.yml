@@ -23,29 +23,38 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build USB-Always-On patched firmware
-        run: python3 scripts/patch_usb_always_on.py
+      - name: Build USB-Always-On patched firmware (all devices)
+        run: python3 scripts/patch_usb_always_on.py --device all
 
       - name: Verify B000FF image integrity and checksums
         run: |
-          python3 scripts/verify_b000ff.py firmware/patched/usb-always-on-4.0.7577.4531/cpe_usb_always_on.nbt --mode nbt
-          python3 scripts/verify_b000ff.py firmware/patched/usb-always-on-4.0.7577.4531/nk_usb_always_on.bin --mode nk
+          for dev in polycom-cx3000 hp-4120; do
+            dir="firmware/${dev}/patched/usb-always-on-4.0.7577.4531"
+            python3 scripts/verify_b000ff.py "${dir}/cpe_usb_always_on.nbt" --mode nbt
+            python3 scripts/verify_b000ff.py "${dir}/nk_usb_always_on.bin" --mode nk
+            (cd "${dir}" && sha256sum -c SHA256SUMS.txt)
+          done
 
-      - name: Generate SHA256SUMS
+      - name: Stage release assets
         run: |
-          cd firmware/patched/usb-always-on-4.0.7577.4531
-          sha256sum cpe_usb_always_on.nbt nk_usb_always_on.bin patch_report.txt > SHA256SUMS.txt
-          cat SHA256SUMS.txt
+          mkdir -p /tmp/release_assets
+          for dev in polycom-cx3000 hp-4120; do
+            dir="firmware/${dev}/patched/usb-always-on-4.0.7577.4531"
+            cp "${dir}/cpe_usb_always_on.nbt" "/tmp/release_assets/${dev}_cpe_usb_always_on.nbt"
+            cp "${dir}/nk_usb_always_on.bin" "/tmp/release_assets/${dev}_nk_usb_always_on.bin"
+            cp "${dir}/patch_report.txt" "/tmp/release_assets/${dev}_patch_report.txt"
+            cp "${dir}/SHA256SUMS.txt" "/tmp/release_assets/${dev}_SHA256SUMS.txt"
+          done
+          cat \
+            firmware/polycom-cx3000/patched/usb-always-on-4.0.7577.4531/patch_report.txt \
+            firmware/hp-4120/patched/usb-always-on-4.0.7577.4531/patch_report.txt \
+            > /tmp/release_notes.txt
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: polycom-cx3000-usb-always-on-4.0.7577.4531
-          path: |
-            firmware/patched/usb-always-on-4.0.7577.4531/cpe_usb_always_on.nbt
-            firmware/patched/usb-always-on-4.0.7577.4531/nk_usb_always_on.bin
-            firmware/patched/usb-always-on-4.0.7577.4531/patch_report.txt
-            firmware/patched/usb-always-on-4.0.7577.4531/SHA256SUMS.txt
+          name: lpe-usb-always-on-4.0.7577.4531
+          path: /tmp/release_assets/*
 
       - name: Publish GitHub Release
         env:
@@ -55,21 +64,12 @@ jobs:
           if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
             TAG="usb-always-on-latest"
           fi
-          TITLE="Polycom CX3000 USB-Always-On (4.0.7577.4531)"
-          OUT="firmware/patched/usb-always-on-4.0.7577.4531"
+          TITLE="LPE USB-Always-On (Polycom CX3000 & HP 4120 - 4.0.7577.4531)"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" \
-              "$OUT/cpe_usb_always_on.nbt" \
-              "$OUT/nk_usb_always_on.bin" \
-              "$OUT/patch_report.txt" \
-              "$OUT/SHA256SUMS.txt" \
-              --clobber
+            gh release upload "$TAG" /tmp/release_assets/* --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file /tmp/release_notes.txt
           else
-            gh release create "$TAG" \
-              "$OUT/cpe_usb_always_on.nbt" \
-              "$OUT/nk_usb_always_on.bin" \
-              "$OUT/patch_report.txt" \
-              "$OUT/SHA256SUMS.txt" \
+            gh release create "$TAG" /tmp/release_assets/* \
               --title "$TITLE" \
-              --notes-file "$OUT/patch_report.txt"
+              --notes-file /tmp/release_notes.txt
           fi
